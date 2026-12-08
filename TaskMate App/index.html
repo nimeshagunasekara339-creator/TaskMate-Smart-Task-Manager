@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskMate | Smart Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">Task<span>Mate.</span></div>
+        <button id="theme-toggle" class="theme-toggle">🌙</button>
+    </header>
+
+    <main class="app-container">
+
+        <!-- Celebration Animation -->
+        <div id="celebration" class="celebration">
+            <div class="celebration-message">
+                <div class="celebration-emoji">🎉</div>
+                <h2>Amazing Work!</h2>
+                <p>Task Completed Successfully!</p>
+                <span>Keep up the great work! ✨</span>
+            </div>
+            <div id="confetti-container"></div>
+        </div>
+
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <div>
+                <p class="welcome-label">WELCOME BACK 👋</p>
+                <h1>Stay Focused.<br><span>Get Things Done.</span></h1>
+                <p class="welcome-description">
+                    Organize your tasks and make every day productive.
+                </p>
+                <p id="current-date" class="current-date"></p>
+            </div>
+
+            <div class="welcome-emoji">🚀</div>
+        </section>
+
+        <!-- Add Task Section -->
+        <section class="form-card">
+            <h2>Create New Task</h2>
+            <p class="section-description">Add your next goal and get started.</p>
+
+            <form id="task-form">
+                <div class="form-group">
+                    <label for="task-input">Task Name</label>
+                    <input type="text" id="task-input"
+                           placeholder="Enter your task..." required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="task-category">Category</label>
+                        <select id="task-category">
+                            <option value="Personal">Personal</option>
+                            <option value="Study">Study</option>
+                            <option value="Work">Work</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="task-priority">Priority</label>
+                        <select id="task-priority">
+                            <option value="Medium">Medium</option>
+                            <option value="High">High</option>
+                            <option value="Low">Low</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="task-date">Due Date</label>
+                    <input type="date" id="task-date">
+                </div>
+
+                <button type="submit" class="add-button">+ Add Task</button>
+            </form>
+        </section>
+
+        <!-- Statistics -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <p>Total Tasks</p>
+                <h2 id="total-tasks">0</h2>
+                <span>All your tasks</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Completed</p>
+                <h2 id="completed-tasks">0</h2>
+                <span>Successfully done</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Pending</p>
+                <h2 id="pending-tasks">0</h2>
+                <span>Waiting for you</span>
+            </div>
+
+            <div class="stat-card progress-card">
+                <p>Progress</p>
+                <div class="progress-circle" id="progress-circle">
+                    <span id="progress-text">0%</span>
+                </div>
+                <span>Keep going!</span>
+            </div>
+        </section>
+
+        <!-- Task List -->
+        <section class="tasks-section">
+            <div class="tasks-heading">
+                <div>
+                    <h2>My Tasks</h2>
+                    <p class="section-description">Manage your daily activities.</p>
+                </div>
+
+                <button id="clear-completed" class="clear-button">
+                    Clear Completed
+                </button>
+            </div>
+
+            <input type="text" id="search-input"
+                   class="search-input"
+                   placeholder="🔍 Search tasks...">
+
+            <div class="filter-row">
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="active">Active</button>
+                    <button class="filter-btn" data-filter="completed">Completed</button>
+                </div>
+
+                <select id="category-filter" class="category-filter">
+                    <option value="all">All Categories</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Study">Study</option>
+                    <option value="Work">Work</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div id="task-list" class="task-list"></div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>Made with ❤️ using HTML, CSS & JavaScript</p>
+        <p>© <span id="year"></span> TaskMate. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
